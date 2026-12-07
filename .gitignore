@@ -1,0 +1,13 @@
+infra/sandbox/.terraform/
+/.idea/
+
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+terraform.tfvars
+*.auto.tfvars
+
+crash.log
+crash.*.log
+*.iml

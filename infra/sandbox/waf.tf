@@ -34,8 +34,28 @@ resource "aws_wafv2_web_acl" "waf" {
       sampled_requests_enabled   = false
     }
   }
+
+  rule {
+    name     = "aws-common-rule-set"
+    priority = 20
+    override_action {
+      none {}
+    }
+    statement {
+      managed_rule_group_statement {
+        name        = "AWSManagedRulesCommonRuleSet"
+        vendor_name = "AWS"
+      }
+    }
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "${var.environment}-alb-waf-aws-common-rule-set"
+      sampled_requests_enabled   = false
+    }
+  }
+
   visibility_config {
-    cloudwatch_metrics_enabled = false
+    cloudwatch_metrics_enabled = true
     metric_name                = "${var.project_name}-alb-waf"
     sampled_requests_enabled   = false
   }

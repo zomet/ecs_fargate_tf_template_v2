@@ -79,3 +79,18 @@ output "aws_waf_log_group_name" {
   description = "Name of the CloudWatch log group for WAF logs."
   value       = aws_cloudwatch_log_group.waf_logs.name
 }
+
+output "ecr_repository_name" {
+  description = "The name of the ECR repository"
+  value       = aws_ecr_repository.api.name
+}
+
+output "ecr_repository_url" {
+  description = "The URL of the ECR repository"
+  value       = aws_ecr_repository.api.repository_url
+}
+
+output "ecr_repository_arn" {
+  description = "The ARN of the ECR repository"
+  value       = aws_ecr_repository.api.arn
+}

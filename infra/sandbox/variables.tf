@@ -32,3 +32,10 @@ variable "admin_ipv4_cidr" {
   type        = string
   nullable    = false
 }
+
+variable "ecr_repository_name" {
+  description = "The name of the ECR repository"
+  type        = string
+  nullable    = false
+  default     = "ecs-template-repo-api"
+}

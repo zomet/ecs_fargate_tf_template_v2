@@ -74,3 +74,8 @@ output "waf_web_acl_arn" {
   description = "ARN of the WAF Web ACL associated with the sandbox ALB."
   value       = aws_wafv2_web_acl.waf.arn
 }
+
+output "aws_waf_log_group_name" {
+  description = "Name of the CloudWatch log group for WAF logs."
+  value       = aws_cloudwatch_log_group.waf_logs.name
+}

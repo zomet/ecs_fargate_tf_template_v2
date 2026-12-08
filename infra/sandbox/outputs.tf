@@ -64,3 +64,13 @@ output "alb_security_group_id" {
   description = "ID of the security group attached to the sandbox ALB."
   value       = aws_security_group.alb_sg.id
 }
+
+output "waf_web_acl_id" {
+  description = "ID of the WAF Web ACL associated with the sandbox ALB."
+  value       = aws_wafv2_web_acl.waf.id
+}
+
+output "waf_web_acl_arn" {
+  description = "ARN of the WAF Web ACL associated with the sandbox ALB."
+  value       = aws_wafv2_web_acl.waf.arn
+}

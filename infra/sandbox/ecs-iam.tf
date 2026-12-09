@@ -22,7 +22,7 @@ locals {
             "aws:SourceAccount" = var.aws_account_id
           }
           ArnLike = {
-            "aws:SourceArn" = "arn:aws:ecs:${var.aws_region}:${var.aws_account_id}:"
+            "aws:SourceArn" = "arn:aws:ecs:${var.aws_region}:${var.aws_account_id}:*"
           }
         }
       }

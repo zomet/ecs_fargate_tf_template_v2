@@ -39,3 +39,13 @@ variable "ecr_repository_name" {
   nullable    = false
   default     = "ecs-template-repo-api"
 }
+
+variable "api_image_digest" {
+  description = "The digest of the API image to deploy"
+  type        = string
+  nullable    = false
+  validation {
+    condition     = can(regex("^sha256:[a-f0-9]{64}$", var.api_image_digest))
+    error_message = "The api_image_digest must be a valid SHA256 digest (e.g., sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890)."
+  }
+}

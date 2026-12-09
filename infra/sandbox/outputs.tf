@@ -104,3 +104,18 @@ output "ecs_cluster_arn" {
   description = "The ARN of the ECS cluster"
   value       = aws_ecs_cluster.ecs_cluster.arn
 }
+
+output "ecs_service_name" {
+  description = "Name of the application ECS service."
+  value       = aws_ecs_service.ecs_service.name
+}
+
+output "ecs_api_log_group_name" {
+  description = "CloudWatch Logs group for the application."
+  value       = aws_cloudwatch_log_group.ecs_logs.name
+}
+
+output "api_target_group_arn" {
+  description = "ARN of the application target group."
+  value       = aws_lb_target_group.ecs_target_group.arn
+}

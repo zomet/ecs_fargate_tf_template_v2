@@ -119,3 +119,20 @@ output "api_target_group_arn" {
   description = "ARN of the application target group."
   value       = aws_lb_target_group.ecs_target_group.arn
 }
+
+output "alb_unhealthy_alarm_name" {
+  description = "Name of the CloudWatch alarm monitoring unhealthy ALB targets."
+  value       = aws_cloudwatch_metric_alarm.alb_unhealthy_targets_alarm.alarm_name
+}
+
+output "operations_sns_topic_arn" {
+  description = "SNS topic used for operational notifications."
+  value       = aws_sns_topic.alert_topic.arn
+}
+
+output "operations_dashboard_name" {
+  description = "CloudWatch operations dashboard name."
+  value       = aws_cloudwatch_dashboard.dashboard.dashboard_name
+}
+
+

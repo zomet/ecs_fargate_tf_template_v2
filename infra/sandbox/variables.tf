@@ -49,3 +49,13 @@ variable "api_image_digest" {
     error_message = "The api_image_digest must be a valid SHA256 digest (e.g., sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890)."
   }
 }
+
+variable "alert_email" {
+  description = "The email address to send alerts to"
+  type        = string
+  nullable    = false
+  validation {
+    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.alert_email))
+    error_message = "The alert_email must be a valid email address."
+  }
+}

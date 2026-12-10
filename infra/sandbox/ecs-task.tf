@@ -34,7 +34,8 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
         }
       ]
       linuxParameters = {
-        capabilites = {
+        capabilities = {
+          add  = []
           drop = ["ALL"]
         }
       }
@@ -47,6 +48,11 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
           "awslogs-stream-prefix" = "ecs"
         }
       }
+      user                   = "10001:10001"
+      readonlyRootFilesystem = true
+      mountPoints            = []
+      volumesFrom            = []
+      systemControls         = []
     }
   ])
   tags = {

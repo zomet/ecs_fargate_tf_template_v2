@@ -59,3 +59,45 @@ variable "alert_email" {
     error_message = "The alert_email must be a valid email address."
   }
 }
+
+variable "ecs_min_tasks" {
+  description = "The minimum number of tasks to run in the ECS service"
+  type        = number
+  nullable    = false
+  default     = 1
+
+  validation {
+    condition = (
+      var.ecs_min_tasks > 0 &&
+      floor(var.ecs_min_tasks) == var.ecs_min_tasks
+    )
+    error_message = "The ecs_min_tasks must be a positive integer."
+  }
+}
+
+variable "ecs_max_tasks" {
+  description = "The maximum number of tasks to run in the ECS service"
+  type        = number
+  nullable    = false
+  default     = 2
+
+  validation {
+    condition = (
+      floor(var.ecs_max_tasks) == var.ecs_max_tasks &&
+      var.ecs_max_tasks >= var.ecs_min_tasks
+    )
+    error_message = "The ecs_max_tasks must be a positive integer greater than or equal to ecs_min_tasks."
+  }
+}
+
+variable "ecs_cpu_utilization_threshold" {
+  description = "The CPU utilization threshold for scaling the ECS service"
+  type        = number
+  nullable    = false
+  default     = 60
+
+  validation {
+    condition     = var.ecs_cpu_utilization_threshold > 0 && var.ecs_cpu_utilization_threshold < 100
+    error_message = "The ecs_cpu_utilization_threshold must be a positive number between 1 and 99."
+  }
+}

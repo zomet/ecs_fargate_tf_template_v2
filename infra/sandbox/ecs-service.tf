@@ -2,7 +2,7 @@ resource "aws_ecs_service" "ecs_service" {
   name                               = "${var.project_name}-${var.environment}-ecs-service"
   cluster                            = aws_ecs_cluster.ecs_cluster.id
   task_definition                    = aws_ecs_task_definition.ecs_task_definition.arn
-  desired_count                      = 1
+  desired_count                      = var.ecs_min_tasks
   launch_type                        = "FARGATE"
   platform_version                   = "1.4.0"
   enable_execute_command             = false
@@ -35,6 +35,11 @@ resource "aws_ecs_service" "ecs_service" {
   timeouts {
     create = "20m"
     update = "20m"
+  }
+  lifecycle {
+    ignore_changes = [
+      desired_count
+    ]
   }
   tags = {
     Name        = "${var.project_name}-${var.environment}-ecs-service"

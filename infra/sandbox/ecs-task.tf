@@ -6,6 +6,9 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
   memory                   = "512"
   task_role_arn            = aws_iam_role.ecs_task_role.arn
   execution_role_arn       = aws_iam_role.ecs_task_execution_role.arn
+  volume {
+    name = "app-tmp"
+  }
   runtime_platform {
     operating_system_family = "LINUX"
     cpu_architecture        = "ARM64"
@@ -30,7 +33,7 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
         },
         {
           name  = "JAVA_TOOL_OPTIONS"
-          value = "-XX:-UsePerfData"
+          value = "-XX:-UsePerfData -XX:MaxRAMPercentage=75.0 -Djava.io.tmpdir=/app/tmp"
         }
       ]
       linuxParameters = {
@@ -50,9 +53,15 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
       }
       user                   = "10001:10001"
       readonlyRootFilesystem = true
-      mountPoints            = []
-      volumesFrom            = []
-      systemControls         = []
+      mountPoints = [
+        {
+          sourceVolume  = "app-tmp"
+          containerPath = "/app/tmp"
+          readOnly      = false
+        }
+      ]
+      volumesFrom    = []
+      systemControls = []
     }
   ])
   tags = {

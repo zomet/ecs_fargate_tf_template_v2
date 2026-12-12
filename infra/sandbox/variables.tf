@@ -101,3 +101,10 @@ variable "ecs_cpu_utilization_threshold" {
     error_message = "The ecs_cpu_utilization_threshold must be a positive number between 1 and 99."
   }
 }
+
+variable "ecr_force_destroy" {
+  description = "Whether to force destroy the ECR repository"
+  type        = bool
+  nullable    = false
+  default     = false
+}
